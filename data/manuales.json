@@ -1,0 +1,78 @@
+{
+  "description": "Chunks de manuales LS Electric para RAG — Embeddings precomputados",
+  "version": "1.0",
+  "manuals": [
+    {
+      "id": "ig5a_4_2_1",
+      "manual": "Manual iG5A",
+      "seccion": "4.2.1 — Protección OCT (Sobrecorriente en Transistor)",
+      "pagina": 18,
+      "contenido": "El código OCT indica sobrecorriente detectada en el transistor IGBT de salida. Esta protección se activa cuando la corriente de salida supera aproximadamente 150% de la corriente nominal del variador por un tiempo mayor al permitido. Causas comunes: sobrecarga mecánica del motor, cortocircuito entre fases del motor, cables dañados, o falla en el módulo de potencia. Acciones: Reducir la carga mecánica, verificar aislamiento de cables y motor, comprobar parámetros del motor en el variador (P003-P008). Si el error persiste después de verificar todo lo anterior, el módulo IGBT puede estar dañado y requiere reemplazo por personal calificado.",
+      "tags": ["OCT", "sobrecorriente", "IGBT", "proteccion", "transistor"]
+    },
+    {
+      "id": "ig5a_4_2_2",
+      "manual": "Manual iG5A",
+      "seccion": "4.2.2 — Protección OVT (Sobrevoltaje en Transistor)",
+      "pagina": 19,
+      "contenido": "El código OVT indica que el voltaje del bus DC interno ha excedido el límite superior de protección. En un sistema de 220VAC, el límite es típicamente 400VDC; en 440VAC, es 800VDC. Esta falla ocurre frecuentemente durante frenados rápidos donde el motor actúa como generador y inyecta energía de regreso al bus. Solución principal: Instalar resistencia de frenado (braking resistor) adecuada al wattaje del variador. Parámetro de ajuste: P012 (tiempo de desaceleración) — aumentar para reducir la tasa de frenado. También verificar estabilidad del voltaje de red de entrada.",
+      "tags": ["OVT", "sobrevoltaje", "bus DC", "frenado", "resistencia"]
+    },
+    {
+      "id": "ig5a_6_1",
+      "manual": "Manual iG5A",
+      "seccion": "6.1 — Comunicación Ethernet/Modbus",
+      "pagina": 32,
+      "contenido": "El código ETH indica pérdida de comunicación por el puerto Ethernet o Modbus TCP del variador. Verificar: 1) Conexión física del cable RJ45, 2) Dirección IP del variador (parámetro H30) debe estar en el mismo rango de subred del controlador, 3) Máscara de subred configurada correctamente, 4) Protocolo seleccionado (Modbus TCP o EtherNet/IP). El variador puede comunicarse con PLCs LS XGB/XGK o con HMIs iXP2. Si el error ocurre intermitentemente, puede haber interferencia electromagnética — usar cable blindado.",
+      "tags": ["ETH", "comunicacion", "ethernet", "modbus", "PLC", "IP"]
+    },
+    {
+      "id": "ig5a_4_3_1",
+      "manual": "Manual iG5A",
+      "seccion": "4.3.1 — Protección NTC (Falla Termistor)",
+      "pagina": 22,
+      "contenido": "El código NTC indica una anomalía en el circuito de termistor del motor. El variador lee la resistencia del sensor PTC/NTC conectado a las terminales OTP+/OTP-. Si la resistencia supera los 100Ω (motor frío) o el circuito está abierto (>500Ω), se activa esta protección. Causas: termistor dañado, cable del termistor cortado o desconectado, o motor sobrecalentado (resistencia >100Ω a temperatura normal indica temperatura anormal). Verificar conexiones, medir resistencia con multímetro, y confirmar temperatura real del motor. Parámetro: F63 (función NTC — puede desactivarse solo para pruebas, NUNCA en producción).",
+      "tags": ["NTC", "termistor", "temperatura", "motor", "PTC"]
+    },
+    {
+      "id": "s100_3_2_1",
+      "manual": "Manual S100",
+      "seccion": "3.2.1 — Protección OCT",
+      "pagina": 14,
+      "contenido": "El variador S100 incluye protección OCT de nueva generación con respuesta más rápida que la serie iG5A. El umbral es ajustable desde 80% a 200% de la corriente nominal (parámetro OCt). Tiempo de respuesta configurable entre 0.1s y 10s. Diferencia con iG5A: el S100 permite configurar el nivel de sensibilidad según la aplicación (bomba, ventilador, compresora). Para migrar de iG5A a S100: ajustar OCt según la aplicación y verificar que la corriente nominal configurada coincida con el motor.",
+      "tags": ["OCT", "S100", "proteccion", "configuracion", "migracion"]
+    },
+    {
+      "id": "s100_3_2_2",
+      "manual": "Manual S100",
+      "seccion": "3.2.2 — Protección OVT",
+      "pagina": 15,
+      "contenido": "El S100 incorpora detección de sobrevoltaje mejorada con tiempos de respuesta reducidos. El nivel de detección es fijo: 400VDC para 220VAC, 800VDC para 440VAC. Novedad respecto a iG5A: el S100 puede configurar acción de fallback (reducción de frecuencia, parada controlada o frenado con resistencia). Parámetro: OVt (acción ante sobrevoltaje). Recomendación para migración: Si el iG5A original no tenía resistencia de frenado, ES OBLIGATORIO instalarla con el S100 para aplicaciones con ciclos de frenado frecuentes.",
+      "tags": ["OVT", "S100", "sobrevoltaje", "bus DC", "frenado"]
+    },
+    {
+      "id": "s100_5_1",
+      "manual": "Manual S100",
+      "seccion": "5.1 — Comunicación y Red",
+      "pagina": 28,
+      "contenido": "El S100 soporta múltiples protocolos de comunicación: Modbus RTU (RS-485), Modbus TCP (Ethernet), y CANopen. Para migración desde iG5A: El S100 es compatible con la misma configuración Modbus RTU del iG5A. Para Ethernet, verificar: IP del variador (parámetro H30), máscara de subred (H31), gateway (H32). El S100 agrega soporte para EtherNet/IP nativo, permitiendo integración directa con PLCs Logix/ControlLogix de Allen-Bradley. Configuración de red: usar herramienta LS Electric Loader o panel front del variador.",
+      "tags": ["ETH", "S100", "comunicacion", "modbus", "ethernet", "CANopen"]
+    },
+    {
+      "id": "h100_general",
+      "manual": "Manual H100",
+      "seccion": "1.1 — Descripción General Serie H100",
+      "pagina": 5,
+      "contenido": "El H100 es un variador optimizado para aplicaciones de HVAC, bombas y ventilación. Incluye funciones integradas: PID autotuning, control de presión por VFD, secuencia de hasta 8 bombas, function sleep/wake, y reset automático tras falla. Protocolos: Modbus RTU/TCP, BACnet MS/TP y BACnet/IP, LON. Compatible con sistemas BMS (Building Management System). Diferencia clave con S100: El H100 tiene librerías de aplicación predefinidas para HVAC que reducen tiempo de configuración en un 70%.",
+      "tags": ["H100", "HVAC", "bombas", "ventilacion", "PID", "BACnet"]
+    },
+    {
+      "id": "migracion_general",
+      "manual": "Guía de Migración LS Electric",
+      "seccion": "1.1 — Proceso de Sustitución iG5A → Serie Actual",
+      "pagina": 3,
+      "contenido": "Proceso recomendado para migrar de iG5A a series actuales: 1) Identificar potencia y voltaje del iG5A actual, 2) Consultar tabla de equivalencias para encontrar reemplazo directo o premium, 3) Verificar compatibilidad de dimensiones (F-panel), 4) Comprobar calibre de cables (puede cambiar), 5) Parametrizar el nuevo variador copiando ajustes críticos del iG5A (P003-P008: parámetros de motor), 6) Realizar prueba en vacío antes de conectar carga, 7) Documentar cambios en sistema de mantenimiento. Nota: La serie iG5A usa panel frontal compatible con S100 en modelos hasta 5.5kW.",
+      "tags": ["migracion", "iG5A", "S100", "sustitucion", "instalacion"]
+    }
+  ]
+}

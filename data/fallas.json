@@ -1,0 +1,137 @@
+{
+  "description": "Base de conocimiento de fallas LS Electric — Variadores de Frecuencia",
+  "version": "1.0",
+  "fallas": {
+    "OCT": {
+      "codigo": "OCT",
+      "nombre": "Sobrecorriente en Transistor",
+      "equipo": ["iG5A", "S100", "H100", "M100"],
+      "causa_raiz": "Corriente de salida excediendo el límite del transistor de potencia. Puede ser por sobrecarga mecánica, cortocircuito en motor o falla en el módulo de potencia.",
+      "acciones_correctivas": [
+        "Verificar la carga conectada al variador — reducir carga si excede la capacidad",
+        "Inspeccionar cables entre variador y motor por cortocircuitos o daño de aislamiento",
+        "Medir resistencia de aislamiento del motor (mínimo 1MΩ)",
+        "Verificar parámetros de motor en el variador (nominal, RPM, factor de servicio)",
+        "Si el error persiste, reemplazar el módulo de potencia IGBT"
+      ],
+      "severidad": "alta",
+      "tiempo_estimado_parada": "30-120 min",
+      "manual_ref": "Manual iG5A — Sección 4.2.1, Pág. 18",
+      "manual_s100_ref": "Manual S100 — Sección 3.2.1, Pág. 14"
+    },
+    "OVT": {
+      "codigo": "OVT",
+      "nombre": "Sobrevoltaje en Transistor",
+      "equipo": ["iG5A", "S100", "H100", "M100"],
+      "causa_raiz": "Voltaje en el bus DC excediendo el límite superior (típicamente >400VDC en 220VAC, >800VDC en 440VAC). Causado por frenado regenerativo excesivo o inestabilidad de red.",
+      "acciones_correctivas": [
+        "Instalar resistencia de frenado (braking resistor) si no existe",
+        "Verificar tiempo de desaceleración — aumentar si es muy corto",
+        "Revisar voltaje de entrada de la red — puede haber fluctuaciones",
+        "Verificar que el motor no esté acting como generador en frenado",
+        "Para HVAC: revisar válvulas de bypass que puedan causar sobrepresión"
+      ],
+      "severidad": "alta",
+      "tiempo_estimado_parada": "15-60 min",
+      "manual_ref": "Manual iG5A — Sección 4.2.2, Pág. 19",
+      "manual_s100_ref": "Manual S100 — Sección 3.2.2, Pág. 15"
+    },
+    "ETH": {
+      "codigo": "ETH",
+      "nombre": "Error de Comunicación Ethernet",
+      "equipo": ["iG5A", "S100", "H100", "M100"],
+      "causa_raiz": "Pérdida de comunicación por ethernet entre el variador y el controlador maestro (PLC/HMI). Puede ser por cable dañado, configuración IP incorrecta o falla en módulo de comunicación.",
+      "acciones_correctivas": [
+        "Verificar conexión física del cable Ethernet (conector RJ45)",
+        "Confirmar configuración IP del variador (debe estar en mismo rango que el PLC)",
+        "Hacer ping al variador desde el PLC/HMI para confirmar conectividad",
+        "Reiniciar el módulo de comunicación del variador",
+        "Verificar que el protocolo de comunicación coincida (Modbus TCP, EtherNet/IP)"
+      ],
+      "severidad": "media",
+      "tiempo_estimado_parada": "10-45 min",
+      "manual_ref": "Manual iG5A — Sección 6.1, Pág. 32",
+      "manual_s100_ref": "Manual S100 — Sección 5.1, Pág. 28"
+    },
+    "NTC": {
+      "codigo": "NTC",
+      "nombre": "Falla en Termistor de Motor",
+      "equipo": ["iG5A", "S100", "H100", "M100"],
+      "causa_raiz": "El sensor de temperatura del motor (termistor PTC/NTC) detecta temperatura fuera de rango o circuito abierto/corto. Motor sobrecalentado o cable de termistor dañado.",
+      "acciones_correctivas": [
+        "Verificar temperatura real del motor con termómetro externo",
+        "Revisar conexiones del cable de termistor en el motor y en el variador",
+        "Medir resistencia del termistor (debe estar en rango especificado por motor)",
+        "Verificar ventilación del motor — limpiar si está obstruida",
+        "Si el motor está frío pero el error persiste, desactivar función NTC temporalmente para pruebas (NO recomendado en producción)"
+      ],
+      "severidad": "alta",
+      "tiempo_estimado_parada": "20-90 min",
+      "manual_ref": "Manual iG5A — Sección 4.3.1, Pág. 22",
+      "manual_s100_ref": "Manual S100 — Sección 3.3.1, Pág. 17"
+    },
+    "OCU": {
+      "codigo": "OCU",
+      "nombre": "Sobrecorriente en Unidad",
+      "equipo": ["S100", "H100"],
+      "causa_raiz": "Corriente de entrada excediendo el límite. Generalmente por falla en el suministro eléctrico o cortocircuito en el lado de entrada.",
+      "acciones_correctivas": [
+        "Verificar fuse/breaker del alimentador",
+        "Medir voltaje de entrada — debe estar dentro del rango permitido",
+        "Inspeccionar conexión de terminales de entrada",
+        "Verificar que no haya cortocircuito entre fases"
+      ],
+      "severidad": "crítica",
+      "tiempo_estimado_parada": "15-60 min",
+      "manual_ref": "Manual S100 — Sección 3.2.3, Pág. 16"
+    },
+    "GF": {
+      "codigo": "GF",
+      "nombre": "Falla a Tierra",
+      "equipo": ["iG5A", "S100", "H100"],
+      "causa_raiz": "Corriente de fuga a tierra excediendo el umbral configurado. Puede ser por daño de aislamiento en cables o motor, o humedad.",
+      "acciones_correctivas": [
+        "Medir resistencia de aislamiento motor-cables-tierra",
+        "Verificar que no haya humedad en conexiones o en el variador",
+        "Revisar cableado buscando puntos de contacto con tierra",
+        "Verificar configuración de sensibilidad de detección de falla a tierra"
+      ],
+      "severidad": "crítica",
+      "tiempo_estimado_parada": "30-180 min",
+      "manual_ref": "Manual iG5A — Sección 4.3.3, Pág. 24",
+      "manual_s100_ref": "Manual S100 — Sección 3.3.3, Pág. 19"
+    },
+    "OH": {
+      "codigo": "OH",
+      "nombre": "Sobrecalentamiento",
+      "equipo": ["iG5A", "S100", "H100", "M100"],
+      "causa_raiz": "Temperatura interna del variador excediendo el límite. Ventilador fallando, ambiente excesivamente caliente o sobrecarga prolongada.",
+      "acciones_correctivas": [
+        "Verificar funcionamiento del ventilador interno del variador",
+        "Limpiar filtros y aletas de disipación de calor",
+        "Verificar temperatura ambiente — debe ser menor a 40°C",
+        "Reducir carga o frecuencia de operación si está al límite",
+        "Verificar espacio libre alrededor del variador para ventilación"
+      ],
+      "severidad": "media",
+      "tiempo_estimado_parada": "15-60 min",
+      "manual_ref": "Manual iG5A — Sección 4.2.4, Pág. 20",
+      "manual_s100_ref": "Manual S100 — Sección 3.2.4, Pág. 16"
+    },
+    "OV": {
+      "codigo": "OV",
+      "nombre": "Sobrevoltaje en Entrada",
+      "equipo": ["S100", "H100"],
+      "causa_raiz": "Voltaje de entrada de red excediendo el rango permitido. Puede ser por picos de voltaje o falla en el sistema eléctrico de la planta.",
+      "acciones_correctivas": [
+        "Medir voltaje de entrada con multímetro — comparar con especificación",
+        "Verificar si hay picos de voltaje en la planta (arranques de motores grandes)",
+        "Instalar supresor de sobrevoltajes si es recurrente",
+        "Contactar al proveedor de energía si el problema es de la red"
+      ],
+      "severidad": "alta",
+      "tiempo_estimado_parada": "10-30 min",
+      "manual_ref": "Manual S100 — Sección 3.2.5, Pág. 17"
+    }
+  }
+}

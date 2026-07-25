@@ -1,0 +1,134 @@
+{
+  "description": "Matriz de migración y sustitución LS Electric — Variadores de Frecuencia",
+  "version": "1.0",
+  "notas": "iG5A está DESCONTINUADO. Reemplazo recomendado según compatibilidad de potencia, dimensiones y funcionalidad.",
+  "modelos_activos": {
+    "S100": {
+      "nombre": "S100 — Serie Estándar",
+      "descripcion": "Variador estándar para aplicaciones industriales generales",
+      "rango_potencia_kw": [0.4, 0.75, 1.5, 2.2, 3.7, 5.5, 7.5, 11, 15, 22, 30, 37, 45, 55, 75],
+      "voltajes": ["220V monofásico", "220V trifásico", "380V trifásico"],
+      "protocolos": ["Modbus RTU", "Modbus TCP", "CANopen"],
+      "precio_referencia_cop": "medio"
+    },
+    "H100": {
+      "nombre": "H100 — Serie HVAC/Bombas",
+      "descripcion": "Optimizado para aplicaciones de climatización, bombas y ventilación",
+      "rango_potencia_kw": [0.75, 1.5, 2.2, 3.7, 5.5, 7.5, 11, 15, 22, 30, 37, 45, 55, 75, 90, 110, 132, 160, 200, 250, 315, 355, 400, 450, 500, 560, 630],
+      "voltajes": ["380V trifásico", "480V trifásico"],
+      "protocolos": ["Modbus RTU", "Modbus TCP", "BACnet", "LON"],
+      "funciones_especiales": ["PID integrado", "Control de presión", "Secuencia de bombas", "Reset automático"],
+      "precio_referencia_cop": "medio-alto"
+    },
+    "M100": {
+      "nombre": "M100 — Serie Micro",
+      "descripcion": "Compacto para aplicaciones pequeñas y máquinas simples",
+      "rango_potencia_kw": [0.1, 0.2, 0.4, 0.75, 1.5, 2.2],
+      "voltajes": ["220V monofásico", "220V trifásico"],
+      "protocolos": ["Modbus RTU"],
+      "precio_referencia_cop": "bajo"
+    }
+  },
+  "tabla_migracion": [
+    {
+      "original": "iG5A 0.4kW",
+      "reemplazo_directo": "M100-1 0.4kW",
+      "reemplazo_premium": "S100-1 0.4kW",
+      "compatibilidad_montaje": "directa",
+      "cableado": "compatible",
+      "notas": "Mismas terminales, sin modifier panel"
+    },
+    {
+      "original": "iG5A 0.75kW",
+      "reemplazo_directo": "M100-1 0.75kW",
+      "reemplazo_premium": "S100-2 0.75kW",
+      "compatibilidad_montaje": "directa",
+      "cableado": "compatible",
+      "notas": "Mismas dimensiones approx."
+    },
+    {
+      "original": "iG5A 1.5kW",
+      "reemplazo_directo": "S100-2 1.5kW",
+      "reemplazo_premium": "S100-4 1.5kW",
+      "compatibilidad_montaje": "directa",
+      "cableado": "compatible",
+      "notas": "Sin cambios en panel"
+    },
+    {
+      "original": "iG5A 2.2kW",
+      "reemplazo_directo": "S100-2 2.2kW",
+      "reemplazo_premium": "S100-4 2.2kW",
+      "compatibilidad_montaje": "directa",
+      "cableado": "compatible",
+      "notas": "Sin cambios en panel"
+    },
+    {
+      "original": "iG5A 3.7kW",
+      "reemplazo_directo": "S100-4 3.7kW",
+      "reemplazo_premium": "S100-4 3.7kW",
+      "compatibilidad_montaje": "directa",
+      "cableado": "compatible",
+      "notas": "Sin cambios en panel"
+    },
+    {
+      "original": "iG5A 5.5kW",
+      "reemplazo_directo": "S100-4 5.5kW",
+      "reemplazo_premium": "H100-4 5.5kW",
+      "compatibilidad_montaje": "directa",
+      "cableado": "compatible",
+      "notas": "Mismas dimensiones F. Usar H100 si es HVAC."
+    },
+    {
+      "original": "iG5A 7.5kW",
+      "reemplazo_directo": "S100-4 7.5kW",
+      "reemplazo_premium": "H100-4 7.5kW",
+      "compatibilidad_montaje": "requiere_adapter",
+      "cableado": "verificar",
+      "notas": "Dimensiones diferentes — verificar espacio en panel."
+    },
+    {
+      "original": "iG5A 11kW",
+      "reemplazo_directo": "S100-4 11kW",
+      "reemplazo_premium": "H100-4 11kW",
+      "compatibilidad_montaje": "requiere_adapter",
+      "cableado": "verificar",
+      "notas": "Verificar calibre de cables — puede cambiar."
+    },
+    {
+      "original": "iG5A 15kW",
+      "reemplazo_directo": "S100-4 15kW",
+      "reemplazo_premium": "H100-4 15kW",
+      "compatibilidad_montaje": "requiere_adapter",
+      "cableado": "verificar",
+      "notas": "Panel más grande — considerar reubicación."
+    },
+    {
+      "original": "iG5A 22kW",
+      "reemplazo_directo": "S100-4 22kW",
+      "reemplazo_premium": "H100-4 22kW",
+      "compatibilidad_montaje": "requiere_adapter",
+      "cableado": "cambio_calibre",
+      "notas": "Cambio de calibre de cable obligatorio."
+    }
+  ],
+  "equivalencias_s100_h100": [
+    {
+      "s100": "S100-4 5.5kW",
+      "h100": "H100-4 5.5kW",
+      "diferencia": "H100 tiene PID integrado y funciones HVAC",
+      "mismo_panel": true
+    },
+    {
+      "s100": "S100-4 11kW",
+      "h100": "H100-4 11kW",
+      "diferencia": "H100 tiene BACnet/LON para Building Automation",
+      "mismo_panel": false
+    },
+    {
+      "s100": "S100-4 22kW",
+      "h100": "H100-4 22kW",
+      "diferencia": "H100 tiene secuencia de bombas y reset automático",
+      "mismo_panel": false
+    }
+  ]
+}
